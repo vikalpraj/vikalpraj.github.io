@@ -64,12 +64,12 @@ section.wrap{padding-block:clamp(56px,8vw,104px)}
     <p>Raise the current to see a problem I've worked on since my PhD: lithium breaking through a solid ceramic.</p>
   </div>
   <div class="cell">
-    <svg id="grain" viewBox="0 0 800 610" role="img" aria-label="Cross-section of a garnet electrolyte between lithium metal and a counter electrode. As current rises, voids form at the lithium interface, then dendrites grow along the grain boundaries. With zirconia added, dendrites need more current and cut through the grains instead."></svg>
+    <svg id="grain" viewBox="0 0 800 610" role="img" aria-label="Cross-section of a garnet electrolyte between lithium metal and a counter electrode. As current rises, voids form at the lithium interface, then dendrites grow along the grain boundaries. With zirconia added, voids form at the same current, but dendrites need more current and cut through the grains instead."></svg>
     <div class="ctl">
       <label>Current<input id="cur" type="range" min="0" max="2.8" step="0.01" value="1.25"></label>
       <label class="zr"><input id="zr" type="checkbox">Add zirconia</label>
       <p id="state" aria-live="polite"></p>
-      <small>Schematic, not simulation data. The thresholds echo two results below: voids appear at about two-thirds of the critical current, and zirconia roughly doubles it and pushes dendrites through the grains.</small>
+      <small>Schematic, not simulation data. The thresholds echo two results below: voids appear at about two-thirds of the critical current. Zirconia doesn't stop the voids, but roughly doubles the current needed for dendrites and pushes them through the grains.</small>
     </div>
   </div>
 </div>
@@ -311,13 +311,13 @@ const cur = document.getElementById('cur'), zr = document.getElementById('zr'), 
 const den = svg.querySelectorAll('.den'), vo = svg.querySelectorAll('.void'), zrs = svg.querySelector('#zrs');
 const clamp = v => Math.max(0, Math.min(1, v));
 const draw = () => {
-  const crit = zr.checked ? 2 : 1, x = cur.value / crit;       // current relative to the critical current
-  const v = clamp((x - .66) / .5), g = clamp((x - 1) / .35);
+  const crit = zr.checked ? 2 : 1, i0 = +cur.value, x = i0 / crit;  // zirconia raises the critical current for dendrites, not the onset of voids
+  const v = clamp((i0 - .66) / .5), g = clamp((x - 1) / .35);
   zrs.style.display = zr.checked ? '' : 'none';
   vo.forEach((e, i) => { const s = v * (i < 3 ? 1 : .65); e.setAttribute('rx', 34 * s); e.setAttribute('ry', 13 * s); });
   den.forEach((e, i) => { const n = i % paths.length, k = (i >= paths.length) === zr.checked ? clamp(g * (n ? .62 : 1)) : 0; e.style.strokeDashoffset = 1 - k; e.style.opacity = k ? 1 : 0; });
-  const msg = x < .66 ? (zr.checked && cur.value >= .66 ? 'Zirconia holds: still stable at this current. Push it further.' : 'Stable: lithium stays in contact with the ceramic.')
-    : x < 1 ? 'Voids open at the interface and crowd the current.'
+  const msg = i0 < .66 ? 'Stable: lithium stays in contact with the ceramic.'
+    : x < 1 ? (zr.checked ? 'Voids still form, but dendrites struggle to enter the tougher ceramic.' : 'Voids open at the interface and crowd the current.')
     : g < 1 ? (zr.checked ? 'Zirconia blocks the boundaries, so dendrites cut through the grains.' : 'Dendrites grow along the grain boundaries.')
     : 'Short circuit: lithium has crossed the cell.';
   if (state.textContent !== msg) state.textContent = msg;
