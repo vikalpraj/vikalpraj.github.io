@@ -1,5 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Vikalp Raj</title></head>
-<body><h1>Vikalp Raj</h1><p>Site coming soon.</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vikalp Raj - battery materials scientist</title>
+<meta name="description" content="Vikalp Raj studies why solid-state and zinc batteries fail, and designs materials that last longer. Postdoctoral Research Associate at Oak Ridge National Laboratory.">
+<meta property="og:title" content="Vikalp Raj - battery materials scientist">
+<meta property="og:description" content="Dendrites, grain boundaries, and zinc-air batteries. Research, publications, and contact.">
+<meta property="og:url" content="https://vikalpraj.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Colours follow a false-coloured electron micrograph: blue grains, yellow lithium, coral zirconia */
+:root{color-scheme:light;--ink:#10243a;--soft:#4a5b6c;--deep:#12385a;--line:#c9d4dc;--li:#ffd034;--zr:#ef5b3c;--serif:"EB Garamond",Garamond,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,46px)}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--zr);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
+section.wrap{padding-block:clamp(56px,8vw,104px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center;padding-block:14px}
+.top b{font:500 23px var(--serif)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}
+.top nav a{text-decoration:none;padding-block:9px}.top nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--deep);color:#fff}
+.say{padding:clamp(36px,5vw,72px) clamp(20px,4vw,56px) clamp(36px,5vw,72px) max(clamp(20px,4vw,48px),calc((100vw - 1240px)/2 + 48px));align-self:center}
+.say h1{font-size:clamp(40px,4.7vw,66px);line-height:1.03;margin-bottom:24px}
+.say p{font-size:18px;max-width:36em;color:#dbe6ee}
+.say p+p{margin-top:14px}
+.cell{display:flex;flex-direction:column;background:#0b2740}
+#grain{display:block;width:100%;aspect-ratio:8/6.1}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:18px clamp(20px,3vw,36px) 24px}
+.ctl label{display:block}
+.ctl input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--li);cursor:pointer}
+.ctl .zr{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.ctl .zr input{width:22px;height:22px;accent-color:var(--zr);margin:0}
+#state{grid-column:1/-1;font:500 24px/1.25 var(--serif);min-height:2.5em}
+.ctl small{grid-column:1/-1;font-size:14px;line-height:1.45;color:#b4c6d4}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.say{padding-inline:clamp(20px,4vw,48px)}}
+@media(max-width:480px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="wrap top">
+  <b>Vikalp Raj</b>
+  <nav aria-label="Main"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<div class="hero">
+  <div class="say">
+    <h1>I study why batteries fail, and build materials that last longer.</h1>
+    <p>I'm a materials electrochemist at Oak Ridge National Laboratory, working on solid-state lithium batteries and zinc-air batteries for grid storage.</p>
+    <p>Raise the current to see a problem I've worked on since my PhD: lithium breaking through a solid ceramic.</p>
+  </div>
+  <div class="cell">
+    <svg id="grain" viewBox="0 0 800 610" role="img" aria-label="Cross-section of a garnet electrolyte between lithium metal and a counter electrode. As current rises, voids form at the lithium interface, then dendrites grow along the grain boundaries. With zirconia added, dendrites need more current and cut through the grains instead."></svg>
+    <div class="ctl">
+      <label>Current<input id="cur" type="range" min="0" max="2.8" step="0.01" value="1.25"></label>
+      <label class="zr"><input id="zr" type="checkbox">Add zirconia</label>
+      <p id="state" aria-live="polite"></p>
+      <small>Schematic, not simulation data. The thresholds echo two results below: voids appear at about two-thirds of the critical current, and zirconia roughly doubles it and pushes dendrites through the grains.</small>
+    </div>
+  </div>
+</div>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px clamp(28px,4vw,56px);margin-top:44px}
+.work article{grid-column:span 6;border-top:2px solid var(--ink);padding-top:20px}
+.work h3{font-size:30px;margin-bottom:12px}
+.work .ref{margin-top:14px;font-size:15px;color:var(--soft)}
+.work .lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(28px,4vw,56px)}
+.steps{grid-column:1/-1;list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps svg{display:block;width:100%;height:auto}
+.steps b{display:block;font:500 23px/1.25 var(--serif);margin:14px 0 4px}
+.steps li{font-size:16px;line-height:1.5}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:32px}}
+.lead h3{font-size:clamp(34px,4vw,50px)}
+@media(max-width:760px){.work article,.work .lead{grid-column:1/-1}.work .lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap" id="research">
+  <h2>Selected research</h2>
+  <div class="work">
+    <article class="lead">
+      <h3>Voids come first, then dendrites</h3>
+      <div><p>Solid-state lithium batteries short-circuit when lithium filaments grow through the electrolyte. We showed that the trouble starts earlier, with voids at the lithium interface, and that the right metal interlayer slows both.</p>
+      <p class="ref"><a href="https://doi.org/10.1038/s41563-022-01264-8">Nature Materials, 2022</a>.</p></div>
+      <ol class="steps">
+        <li><svg viewBox="0 0 360 300" role="img" aria-label="Lithium atoms above a thin interlayer and garnet, with a few atoms missing and current flowing evenly"></svg><b>1. Vacancies appear</b>As lithium crosses into the ceramic, it leaves empty sites behind.</li>
+        <li><svg viewBox="0 0 360 300" role="img" aria-label="The empty sites have merged into a void at the interface"></svg><b>2. Voids form</b>If the sites can't refill fast enough, they merge. We saw this at about two-thirds of the critical current.</li>
+        <li><svg viewBox="0 0 360 300" role="img" aria-label="A larger void crowds the current at its edge, where a dendrite grows into the garnet"></svg><b>3. Dendrites follow</b>Current crowds at the edge of the void, and lithium pushes into the ceramic.</li>
+      </ol>
+    </article>
+    <article>
+      <h3>Zirconia that toughens garnet</h3>
+      <p>Adding tantalum carbide during sintering leaves amorphous zirconia at the grain boundaries, the path dendrites prefer. The ceramic becomes denser and tougher, and withstands about twice the critical current.</p>
+      <p class="ref"><a href="https://doi.org/10.1038/s41563-025-02374-9">Nature Materials, 2026</a>. <a href="https://cockrell.utexas.edu/?p=39005">Read the UT Austin story</a>.</p>
+    </article>
+    <article>
+      <h3>A battery built without an anode</h3>
+      <p>Leaving out the lithium anode saves weight and cost, but exposes the current collector. A thin magnesium-tungsten bilayer stabilized the interfaces for 150 cycles at above 99.8% Coulombic efficiency.</p>
+      <p class="ref"><a href="https://doi.org/10.1002/adma.202410948">Advanced Materials, 2025</a>.</p>
+    </article>
+    <article>
+      <h3>How grain size steers a dendrite</h3>
+      <p>High-energy milling gave garnet finer grains, higher density, and a smoother surface. Its critical current density rose from 0.3 to 1.4 mA/cm². Dendrites still ran between grains, through the finest-grained regions.</p>
+      <p class="ref"><a href="https://doi.org/10.1002/aenm.202303062">Advanced Energy Materials, 2024</a>.</p>
+    </article>
+    <article>
+      <h3>Where zinc-air batteries lose voltage</h3>
+      <p>Neutral zinc-air cells ran stably for hundreds of hours, but at poor voltages. The electrolyte and side reactions at the air cathode, more than the catalyst alone, were to blame.</p>
+      <p class="ref"><a href="https://doi.org/10.1002/smll.202512733">Small, 2026</a>.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.pubs{background:#e4edf3}
+.pubs ol{list-style:none;margin:36px 0 0;padding:0}
+.pubs li{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,17em);gap:4px 28px;padding-block:18px;border-top:1px solid #b3c4d0}
+.pubs li a{font:500 21px/1.3 var(--serif)}
+.pubs li span.t{font:500 21px/1.3 var(--serif)}
+.pubs li small{display:block;font-size:15px;color:var(--soft);margin-top:4px}
+.pubs .note{margin-top:20px;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.pubs li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pubs"><section class="wrap" id="publications">
+  <h2>Publications</h2>
+  <ol>
+    <li><span>2026</span><div><a href="https://doi.org/10.1038/s41563-025-02374-9">Grain boundary zirconia-modified garnet solid-state electrolyte</a><small>Raj, Wang et al.</small></div><em>Nature Materials 25, 249-258</em></li>
+    <li><span>2026</span><div><a href="https://doi.org/10.1016/j.jpowsour.2026.240341">Zinc batteries for grid-scale energy storage: challenges, opportunities, and future directions</a><small>Raj, Amin, Sharma, Belharouak</small></div><em>Journal of Power Sources 688, 240341</em></li>
+    <li><span>2026</span><div><span class="t">Operando dissolved-oxygen sensing reveals the governing role of carbon substrates in zinc-air battery electrochemistry</span><small>Raj et al.</small></div><em>Journal of Materials Chemistry A, accepted</em></li>
+    <li><span>2026</span><div><a href="https://doi.org/10.1002/smll.202512733">Interfacial and kinetic origins of voltage loss in neutral zinc-air batteries</a><small>Amin, Raj et al.</small></div><em>Small 22, e12733</em></li>
+    <li><span>2026</span><div><a href="https://doi.org/10.1557/s43577-026-01218-4">LLZO solid electrolyte fabrication explained: a tutorial</a><small>Manning, Raj et al.</small></div><em>MRS Bulletin</em></li>
+    <li><span>2026</span><div><a href="https://doi.org/10.1002/adma.202512961">Reactive carbide-based synthesis and microstructure of NASICON sodium metal all solid-state electrolyte</a><small>Campbell et al., including Raj</small></div><em>Advanced Materials 38, e12961</em></li>
+    <li><span>2025</span><div><a href="https://doi.org/10.1002/adma.202410948">Control of two solid electrolyte interphases at the negative electrode of an anode-free all solid-state battery based on argyrodite electrolyte</a><small>Wang, Raj et al.</small></div><em>Advanced Materials 37, 2410948</em></li>
+    <li><span>2025</span><div><a href="https://doi.org/10.1002/adma.202506095">Understanding the role of borohydride doping in electrochemical stability of argyrodite Li₆PS₅Cl solid-state electrolyte</a><small>Wang, Raj et al.</small></div><em>Advanced Materials, 2506095</em></li>
+    <li><span>2025</span><div><a href="https://doi.org/10.1002/anie.202412550">Interdependence of support wettability, electrodeposition rate, sodium metal anode and SEI microstructure</a><small>Lo et al., including Raj</small></div><em>Angewandte Chemie, 202412550</em></li>
+    <li><span>2024</span><div><a href="https://doi.org/10.1002/aenm.202303062">Dendrite growth, microstructure, and stress interrelations in garnet solid-state electrolyte</a><small>Raj et al.</small></div><em>Advanced Energy Materials 14, 2303062</em></li>
+    <li><span>2024</span><div><a href="https://doi.org/10.1002/aenm.202304530">Mechanical milling-induced microstructure changes in argyrodite LPSCl solid-state electrolyte critically affect electrochemical stability</a><small>Wang et al., including Raj</small></div><em>Advanced Energy Materials, 2304530</em></li>
+    <li><span>2022</span><div><a href="https://doi.org/10.1038/s41563-022-01264-8">Direct correlation between void formation and lithium dendrite growth in solid-state electrolytes with interlayers</a><small>Raj et al.</small></div><em>Nature Materials 21, 1050-1056</em></li>
+    <li><span>2022</span><div><a href="https://doi.org/10.1016/j.cossms.2022.100999">Solid state lithium metal batteries: issues and challenges at the lithium-solid electrolyte interface</a><small>Raj, Aetukuri, Nanda</small></div><em>Current Opinion in Solid State and Materials Science, 100999</em></li>
+  </ol>
+  <p class="note">See <a href="https://scholar.google.com/citations?user=M1RIjNgAAAAJ">Google Scholar</a> for the latest list.</p>
+</section></div>
+
+<style>
+.bg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,6vw,88px)}
+.bg h2{margin-bottom:24px}
+.bg img{display:block;width:min(100%,300px);aspect-ratio:1;object-fit:cover;margin-bottom:28px;border-bottom:6px solid var(--li)}
+.bg p+p{margin-top:14px}
+.bg dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr)}
+.bg dt,.bg dd{margin:0;padding-block:16px;border-top:1px solid var(--line)}
+.bg dt{color:var(--soft)}
+.bg dd b{display:block;font:500 22px/1.25 var(--serif)}
+@media(max-width:820px){.bg{grid-template-columns:minmax(0,1fr)}.bg dl{grid-template-columns:6.2em minmax(0,1fr)}}
+</style>
+<section class="wrap bg" id="background">
+  <div>
+    <h2>Background</h2>
+    <img src="photo.jpg" alt="Vikalp Raj" onerror="this.remove()">
+    <p>My work links what happens at a buried interface to how a whole cell performs. I make the ceramics, catalysts, and electrodes myself, then watch them work using impedance, dissolved-oxygen and pH sensing, and electron microscopy.</p>
+    <p>At Oak Ridge I'm co-PI on a zinc-air battery program funded by the DOE Office of Electricity. I also produce lithium-ion electrode data used to train AI models for manufacturing.</p>
+  </div>
+  <dl>
+    <dt>2025-now</dt><dd><b>Oak Ridge National Laboratory</b>Postdoctoral Research Associate, Energy Science and Technology Directorate</dd>
+    <dt>2022-2025</dt><dd><b>University of Texas at Austin</b>Postdoctoral Researcher with David Mitlin</dd>
+    <dt>2018-2022</dt><dd><b>Indian Institute of Science, Bangalore</b>PhD with Naga Phani Aetukuri, on solid-state batteries</dd>
+    <dt>2016-2018</dt><dd><b>Indian Institute of Science, Bangalore</b>MS, Chemistry</dd>
+    <dt>Patent</dt><dd><b>High voltage and high energy density battery with interlayers</b>Indian Patent No. 529900, granted 2024</dd>
+    <dt>Awards</dt><dd><b>ORNL SPA Performance Award, 2026</b>First prize, MRS Spring Meeting, 2021</dd>
+    <dt>Reviewing</dt><dd><b>17 manuscripts for 7 journals</b>Including Nature Energy, ACS Applied Energy Materials, and Nano-Micro Letters</dd>
+  </dl>
+</section>
+</main>
+
+<style>
+footer{background:var(--li)}
+footer .wrap{padding-block:clamp(48px,7vw,88px)}
+footer .mail{display:inline-block;font:500 clamp(25px,4.6vw,54px)/1.15 var(--serif);margin-block:16px 28px;overflow-wrap:anywhere}
+footer nav{display:flex;flex-wrap:wrap;gap:0 28px}
+footer nav a{padding-block:10px}
+</style>
+<footer id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:vikalprajornl@gmail.com">vikalprajornl@gmail.com</a>
+  <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/vikalpraj">LinkedIn</a><a href="https://scholar.google.com/citations?user=M1RIjNgAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0001-5873-5446">ORCID</a><a id="cv" href="cv.pdf" hidden>Download CV</a></nav>
+</div></footer>
+
+<script>
+{
+// The CV link appears by itself once cv.pdf is uploaded next to this file.
+if (location.protocol.startsWith('http'))
+  fetch('cv.pdf', {method:'HEAD'}).then(r => { if (r.ok) document.getElementById('cv').hidden = false; }).catch(() => {});
+
+// ---- Grain picture ----
+const W = 800, H = 610, TOP = 92, BOT = 552;
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Jittered seeds, then Voronoi cells by clipping a box against each bisector
+const sites = [], cols = 10, rows = 6;
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+  sites.push([(c + .5 + (r % 2 ? .25 : -.25) + (rnd() - .5) * .75) * W / cols, TOP + (r + .5 + (rnd() - .5) * .75) * (BOT - TOP) / rows]);
+const cells = sites.map(([x, y], i) => {
+  let p = [[-20, TOP], [W + 20, TOP], [W + 20, BOT], [-20, BOT]];
+  sites.forEach(([u, v], j) => {
+    if (i === j) return;
+    const a = u - x, b = v - y, k = (u * u + v * v - x * x - y * y) / 2, out = [];
+    p.forEach((q, n) => {
+      const s = p[(n + 1) % p.length], dq = a * q[0] + b * q[1] - k, ds = a * s[0] + b * s[1] - k;
+      if (dq <= 0) out.push(q);
+      if (dq * ds < 0) { const t = dq / (dq - ds); out.push([q[0] + t * (s[0] - q[0]), q[1] + t * (s[1] - q[1])]); }
+    });
+    p = out;
+  });
+  return p;
+});
+
+// Grain boundaries as a graph, for the dendrite to follow
+const nodes = new Map(), key = q => Math.round(q[0]) + ',' + Math.round(q[1]);
+const node = q => { const k = key(q); if (!nodes.has(k)) nodes.set(k, {q, to: new Map()}); return k; };
+cells.forEach(p => p.forEach((q, n) => {
+  const s = p[(n + 1) % p.length], edge = y => Math.abs(q[1] - y) < 1 && Math.abs(s[1] - y) < 1;
+  if (edge(TOP) || edge(BOT) || (q[0] < 0 && s[0] < 0) || (q[0] > W && s[0] > W)) return;
+  const a = node(q), b = node(s); if (a === b) return;
+  const d = Math.hypot(q[0] - s[0], q[1] - s[1]);
+  nodes.get(a).to.set(b, d); nodes.get(b).to.set(a, d);
+}));
+const route = x => {
+  const starts = [...nodes].filter(([, n]) => Math.abs(n.q[1] - TOP) < 1).sort((a, b) => Math.abs(a[1].q[0] - x) - Math.abs(b[1].q[0] - x));
+  const dist = new Map([[starts[0][0], 0]]), prev = new Map(), done = new Set();
+  for (;;) {
+    let k = null; dist.forEach((d, n) => { if (!done.has(n) && (k === null || d < dist.get(k))) k = n; });
+    if (k === null) return [];
+    if (Math.abs(nodes.get(k).q[1] - BOT) < 1) { const out = []; while (k) { out.unshift(nodes.get(k).q); k = prev.get(k); } return out; }
+    done.add(k);
+    nodes.get(k).to.forEach((d, n) => { const v = dist.get(k) + d; if (!dist.has(n) || v < dist.get(n)) { dist.set(n, v); prev.set(n, k); } });
+  }
+};
+const paths = [400, 170, 640].map(route).filter(p => p.length > 1);
+// With zirconia at the boundaries, the dendrite crosses grains: hop cell to cell through the middle of shared edges
+const through = x => {
+  const out = [[x, TOP]], seen = new Set();
+  let i = cells.findIndex(p => p.some((q, n) => { const s = p[(n + 1) % p.length]; return Math.abs(q[1] - TOP) < 1 && Math.abs(s[1] - TOP) < 1 && Math.min(q[0], s[0]) <= x && x <= Math.max(q[0], s[0]); }));
+  while (i >= 0 && !seen.has(i)) {
+    seen.add(i);
+    const p = cells[i], last = out[out.length - 1], floor = p.find((q, n) => Math.abs(q[1] - BOT) < 1 && Math.abs(p[(n + 1) % p.length][1] - BOT) < 1);
+    if (floor) { const xs = p.filter(q => Math.abs(q[1] - BOT) < 1).map(q => q[0]); out.push([(Math.min(...xs) + Math.max(...xs)) / 2, BOT]); break; }
+    let best = null;
+    p.forEach((q, n) => {
+      const s = p[(n + 1) % p.length], m = [(q[0] + s[0]) / 2, (q[1] + s[1]) / 2], len = Math.hypot(q[0] - s[0], q[1] - s[1]);
+      if (len < 34 || m[1] <= last[1] + 8) return;
+      const j = cells.findIndex((c, k) => k !== i && c.some(v => Math.hypot(v[0] - q[0], v[1] - q[1]) < 1) && c.some(v => Math.hypot(v[0] - s[0], v[1] - s[1]) < 1));
+      const score = m[1] - Math.abs(m[0] - x) * .7;
+      if (j >= 0 && !seen.has(j) && (!best || score > best.score)) best = {m, j, score};
+    });
+    if (!best) break;
+    const c = [(last[0] + best.m[0]) / 2, (last[1] + best.m[1]) / 2];
+    out.push([c[0] + (out.length % 4 < 2 ? 9 : -9), c[1]], best.m); i = best.j;
+  }
+  return out;
+};
+const cuts = paths.map(p => through(p[0][0] + 14));
+const pts = p => p.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ');
+const blues = ['#1d4e78', '#2b6793', '#3f82ab', '#5e9dbf', '#86b8d0', '#245a86', '#4a8fb5'];
+const voids = [...paths.map(p => p[0][0]), 60, 285, 520, 745];
+const spots = [...nodes.values()].filter(n => n.to.size > 2 && n.q[0] > 10 && n.q[0] < W - 10);
+const svg = document.getElementById('grain');
+svg.innerHTML =
+  `<rect width="${W}" height="${TOP}" fill="#ffd034"/><rect y="${BOT}" width="${W}" height="${H - BOT}" fill="#d5dde3"/>` +
+  cells.map(p => `<polygon points="${pts(p)}" fill="${blues[Math.floor(rnd() * blues.length)]}" stroke="#0b2740" stroke-width="3" stroke-linejoin="round"/>`).join('') +
+  `<g id="zrs">${spots.map(n => `<circle cx="${n.q[0].toFixed(1)}" cy="${n.q[1].toFixed(1)}" r="${(6 + rnd() * 4).toFixed(1)}" fill="#ef5b3c"/>`).join('')}</g>` +
+  [...paths, ...cuts].map(p => `<polyline class="den" pathLength="1" points="${pts(p)}" fill="none" stroke="#ffd034" stroke-width="8" stroke-linejoin="round" stroke-dasharray="1 2"/>`).join('') +
+  voids.map(x => `<ellipse class="void" cx="${x.toFixed(1)}" cy="${TOP}" fill="#0b2740"/>`).join('') +
+  `<g font-family="Hanken Grotesk,system-ui,sans-serif" font-size="23" font-weight="600" fill="#10243a"><text x="24" y="42">Lithium metal</text><text x="24" y="${BOT + 37}">Counter electrode</text></g>` +
+  `<g font-family="Hanken Grotesk,system-ui,sans-serif" font-size="23" font-weight="600"><rect x="14" y="${BOT - 50}" width="196" height="38" fill="#0b2740"/><text x="24" y="${BOT - 23}" fill="#fff">Garnet ceramic</text></g>`;
+
+// ---- Voids first, then dendrites: three stills ----
+const IF = 128, EDGE = 236, x0 = paths[0][0][0];            // interface height, dendrite position
+const grains = cells.map((p, i) => `<polygon points="${pts(p)}" fill="${blues[(i * 3) % blues.length]}" stroke="#0b2740" stroke-width="3" stroke-linejoin="round"/>`).join('');
+const tag = (x, y, t, w) => `<rect x="${x}" y="${y - 20}" width="${w}" height="28" fill="#0b2740"/><text x="${x + 9}" y="${y}" fill="#fff">${t}</text>`;
+document.querySelectorAll('.steps svg').forEach((el, n) => {
+  const cx = 150, a = [0, 48, 86][n], b = [0, 34, 56][n], empty = n ? [] : ['0,4', '1,10', '1,13', '2,7', '3,12'];
+  let atoms = '';
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 20; c++) {
+    const x = c * 20 + (r % 2 ? 10 : 0) - 5, y = IF - 10 - r * 18;
+    if (n && ((x - cx) / (a + 7)) ** 2 + ((y - IF) / (b + 7)) ** 2 < 1) continue;
+    atoms += empty.includes(r + ',' + c) ? `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" stroke="#10243a" stroke-width="2" stroke-dasharray="3 3"/>` : `<circle cx="${x}" cy="${y}" r="8.5" fill="#ffd034" stroke="#c99a00" stroke-width="1.5"/>`;
+  }
+  const flow = [[[60, 60], [120, 120], [180, 180], [240, 240], [300, 300]], [[50, 50], [88, 98], [212, 202], [262, 256], [312, 312]], [[34, 44], [52, 62], [262, 250], [290, 268], [322, 312]]][n];
+  el.innerHTML = `<rect width="360" height="${IF}" fill="#fff3bf"/>${atoms}` +
+    (n ? `<path d="M${cx - a} ${IF}A${a} ${b} 0 0 1 ${cx + a} ${IF}Z" fill="#0b2740"/><text x="${cx}" y="${IF - 9}" text-anchor="middle" fill="#fff" font-family="Hanken Grotesk,system-ui,sans-serif" font-size="17" font-weight="600">Void</text>` : '') +
+    `<g transform="translate(${EDGE - x0} ${IF + 10 - TOP})">${grains}${n === 2 ? `<polyline points="${pts(paths[0])}" pathLength="1" stroke-dasharray=".33 2" fill="none" stroke="#ffd034" stroke-width="9" stroke-linejoin="round"/>` : ''}</g>` +
+    `<rect y="${IF}" width="360" height="10" fill="#9aa7b2"/>${n === 2 ? `<rect x="${EDGE - 5}" y="${IF - 2}" width="10" height="16" fill="#ffd034"/>` : ''}` +
+    flow.map(([p, q]) => `<path d="M${p} ${IF - 26}C${p} ${IF - 4} ${q} ${IF - 4} ${q} ${IF + 34}m-6 -8l6 9l6 -9" fill="none" stroke="#10243a" stroke-width="5" stroke-linecap="round"/><path d="M${p} ${IF - 26}C${p} ${IF - 4} ${q} ${IF - 4} ${q} ${IF + 34}m-6 -8l6 9l6 -9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`).join('') +
+    `<g font-family="Hanken Grotesk,system-ui,sans-serif" font-size="17" font-weight="600">${n === 0 ? tag(10, 30, 'Lithium', 78) + tag(10, 200, 'Metal interlayer', 148) + `<path d="M24 180V${IF + 6}" stroke="#0b2740" stroke-width="3"/>` + tag(10, 282, 'Garnet ceramic', 142) : n === 2 ? tag(10, 282, 'Dendrite', 88) + `<path d="M98 276H170" stroke="#fff" stroke-width="2"/>` : ''}</g>`;
+});
+
+const cur = document.getElementById('cur'), zr = document.getElementById('zr'), state = document.getElementById('state');
+const den = svg.querySelectorAll('.den'), vo = svg.querySelectorAll('.void'), zrs = svg.querySelector('#zrs');
+const clamp = v => Math.max(0, Math.min(1, v));
+const draw = () => {
+  const crit = zr.checked ? 2 : 1, x = cur.value / crit;       // current relative to the critical current
+  const v = clamp((x - .66) / .5), g = clamp((x - 1) / .35);
+  zrs.style.display = zr.checked ? '' : 'none';
+  vo.forEach((e, i) => { const s = v * (i < 3 ? 1 : .65); e.setAttribute('rx', 34 * s); e.setAttribute('ry', 13 * s); });
+  den.forEach((e, i) => { const n = i % paths.length, k = (i >= paths.length) === zr.checked ? clamp(g * (n ? .62 : 1)) : 0; e.style.strokeDashoffset = 1 - k; e.style.opacity = k ? 1 : 0; });
+  const msg = x < .66 ? (zr.checked && cur.value >= .66 ? 'Zirconia holds: still stable at this current. Push it further.' : 'Stable: lithium stays in contact with the ceramic.')
+    : x < 1 ? 'Voids open at the interface and crowd the current.'
+    : g < 1 ? (zr.checked ? 'Zirconia blocks the boundaries, so dendrites cut through the grains.' : 'Dendrites grow along the grain boundaries.')
+    : 'Short circuit: lithium has crossed the cell.';
+  if (state.textContent !== msg) state.textContent = msg;
+};
+cur.addEventListener('input', draw); zr.addEventListener('change', draw); draw();
+}
+</script>
+</body>
 </html>
